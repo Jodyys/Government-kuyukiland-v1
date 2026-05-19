@@ -1,14 +1,20 @@
-FROM node:18
+FROM node:18-alpine AS builder
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install
+
+RUN npm ci
 
 COPY . .
 
 RUN npm run build
 
-RUN npm install -g serve
 
-CMD ["serve", "-s", "build", "-l", "3000"]
+FROM nginx:alpine
+
+COPY --from=builder /app/build /usr/share/nginx/html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

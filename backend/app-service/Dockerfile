@@ -1,14 +1,13 @@
-FROM node:18
+FROM node:18-alpine
 
 WORKDIR /app
 
-# copy dependency dulu
 COPY package*.json ./
 
-# install dependency
-RUN npm install
+RUN npm ci --omit=dev
 
-# baru copy source code
 COPY . .
+
+EXPOSE 4001
 
 CMD ["node", "index.js"]

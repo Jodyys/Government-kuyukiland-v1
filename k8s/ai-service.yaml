@@ -1,7 +1,7 @@
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: apps/v1 
+kind: Deployment 
 metadata:
-  name: ai-service
+  name: ai-service 
 spec:
   replicas: 1
   strategy:
